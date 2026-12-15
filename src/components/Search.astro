@@ -1,0 +1,27 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Search from 'lucide-astro/Search'
+---
+
+<form role="search" action={withBase("/search/")} class="search">
+  <Search size={23} />
+  <input
+    aria-label="Search playbooks"
+    name="q"
+    type="search"
+    maxlength="240"
+    placeholder="Search playbooks…"
+  />
+  <button class="button primary" type="submit">
+    Search
+  </button>
+</form>
+<script>
+  const field = document.querySelector<HTMLInputElement>('.search input')!
+  const wide = matchMedia('(min-width:620px)')
+  function label() {
+    field.placeholder = wide.matches ? 'Search playbooks, creators, or goals…' : 'Search playbooks…'
+  }
+  wide.addEventListener('change', label)
+  label()
+</script>

@@ -1,0 +1,16 @@
+---
+import { slugHash } from '../lib/visuals.mjs'
+const { creator, size = 28 } = Astro.props
+const hues = [214, 188, 160, 258, 300, 343, 28, 72]
+const hue = hues[slugHash(creator.slug) % hues.length]
+const words = creator.name.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? []
+const initials = words
+  .slice(0, 2)
+  .map((word) => [...word][0])
+  .join('')
+  .toUpperCase()
+---
+
+<span aria-hidden="true" class="avatar" style={{ '--size': size + 'px', '--hue': hue }}>
+  {[...initials].slice(0, 2).join('') || '?'}
+</span>

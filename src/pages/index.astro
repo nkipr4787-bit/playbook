@@ -1,0 +1,85 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Layout from '../components/Layout.astro'
+import Row from '../components/Row.astro'
+import Search from '../components/Search.astro'
+import Trend from 'lucide-astro/TrendingUp'
+import Sparkles from 'lucide-astro/Sparkles'
+import CategoryIcon from '../components/CategoryIcon.astro'
+import Grid from 'lucide-astro/LayoutGrid'
+import { catalog, categoryURL } from '../lib/catalog.mjs'
+const { ranked, newest, categories } = catalog()
+const day = Math.floor(Date.now() / 86400000)
+const today = newest.filter((b) => Math.floor(Date.parse(b.created_at) / 86400000) === day)
+---
+
+<Layout
+  title="Free AI agent playbooks"
+  description="Find free, step-by-step playbooks based on creators’ public work. Download a skill or paste a playbook into ChatGPT, Claude, Codex or Grok Bot."
+  schema={{ '@type': 'WebSite', name: 'Playbook' }}
+>
+  <div class="hero">
+    <h1>
+      Give your AI a <span>playbook.</span>
+    </h1>
+    <p>Free, step-by-step workflows from real creators. Run them in any AI agent.</p>
+    <Search />
+    <div class="chips">
+      <a class="current" href={withBase("/")} aria-current="page">
+        <Grid size={17} />
+        All playbooks
+      </a>
+      {[...categories.keys()].map((name) => (
+        <a href={withBase(categoryURL(name))}>
+          <CategoryIcon name={name} size={17} />
+          {name}
+        </a>
+      ))}
+    </div>
+  </div>
+  <Row title="Trending" books={ranked}>
+    <Trend />
+  </Row>
+  <Row title="New today" books={today}>
+    <Sparkles />
+  </Row>
+  {!today.length && (
+    <p>
+      No new playbooks yet today.{' '}
+      <a class="link" href={withBase("/search/")}>
+        Search the library
+      </a>
+    </p>
+  )}
+  {[...categories].map(([name, books]) => (
+    <Row title={name} books={books} url={categoryURL(name)}>
+      <CategoryIcon name={name} />
+    </Row>
+  ))}
+  <div class="custom-link panel">
+    <Sparkles size={21} />
+    <div>
+      <strong>Have a specific goal?</strong>
+      <p class="fine">Get a private playbook tailored to your project with Playbook Premium.</p>
+    </div>
+    <a class="link" href={withBase("/create/")}>
+      Make my playbook →
+    </a>
+  </div>
+</Layout>
+
+<style>
+  .custom-link {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    padding: var(--s3);
+    margin-top: var(--s6);
+    color: var(--blue);
+  }
+  .custom-link div {
+    flex: 1 1 260px;
+    color: var(--text);
+  }
+</style>

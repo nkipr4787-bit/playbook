@@ -1,0 +1,44 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Layout from '../components/Layout.astro'
+---
+
+<Layout
+  title="About Playbook"
+  description="How Playbook turns public creator methods into free, reusable instructions with linked evidence for your AI agent."
+>
+  <article class="prose">
+    <h1>About Playbook</h1>
+    <p class="lead">
+      Playbook is a free library of instructions for AI agents, based on methods creators share in
+      public.
+    </p>
+    <section>
+      <h2>From a method to a conversation</h2>
+      <p>
+        Each playbook starts with a few questions. Your answers shape the next steps, whether you’re
+        finding early users or practising for an exam. You bring the playbook to your own agent.{' '}
+        <a href={withBase("/guide/")}>See how to get started</a>.
+      </p>
+    </section>
+    <section>
+      <h2>Where the work comes from</h2>
+      <p>
+        We describe methods in our own words and link back to the public work behind them. Open Sources
+        &amp; evidence on a playbook to check the original context. These are independent adaptations.
+        Creators have not endorsed them.
+      </p>
+    </section>
+    <section>
+      <h2>What the star means</h2>
+      <p>
+        The number beside the star is an editorial quality score out of 100. Trending lists the highest
+        scores first. Scores and video times on sample playbooks are illustrative.
+      </p>
+      <p>
+        You can <a href={withBase("/request/")}>request a playbook</a> or{' '}
+        <a href={withBase("/submit/")}>submit your own method</a>.
+      </p>
+    </section>
+  </article>
+</Layout>

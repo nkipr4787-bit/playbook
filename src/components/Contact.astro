@@ -1,0 +1,68 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import NetlifyFields from './NetlifyFields.astro'
+import MailtoScript from './MailtoScript.astro'
+import { FORM_MODE, FORM_EMAIL } from '../lib/forms.mjs'
+const mailto = FORM_MODE === 'mailto'
+import Arrow from 'lucide-astro/ArrowRight'
+const { submit = false } = Astro.props
+const name = submit ? 'submit-method' : 'request-playbook'
+---
+
+<form
+  class="contact"
+  name={name}
+  method={mailto ? 'GET' : 'POST'}
+  data-netlify={mailto ? undefined : 'true'}
+  netlify-honeypot={mailto ? undefined : 'bot-field'}
+  data-mailto={mailto ? (submit ? 'Playbook: method submission' : 'Playbook: playbook request') : undefined}
+  action={mailto ? 'mailto:' + FORM_EMAIL : withBase(submit ? '/thanks/?from=submit' : '/thanks/?from=request')}
+>
+  {!mailto && <NetlifyFields name={name} />}
+  <label>
+    {submit ? 'Your name or channel' : 'What do you want to achieve?'}
+    <input
+      required
+      name={submit ? 'creator' : 'outcome'}
+      maxlength="250"
+      autocomplete={submit ? 'name' : undefined}
+      placeholder={submit ? 'Your name or channel' : 'Find my first customer'}
+    />
+  </label>
+  <label>
+    {submit ? 'Public source (optional)' : 'Creator or source (optional)'}
+    <input
+      type={submit ? 'url' : 'text'}
+      name="source"
+      maxlength="500"
+      placeholder={submit ? 'https://' : 'A name, channel or link'}
+    />
+  </label>
+  <label>
+    Email (optional)
+    <input
+      type="email"
+      name="email"
+      autocomplete="email"
+      maxlength="254"
+      placeholder="For follow-up questions or updates"
+    />
+  </label>
+  <label>
+    {submit ? 'What method would you like to share?' : 'Details (optional)'}
+    <textarea
+      name="details"
+      rows="4"
+      required={submit}
+      maxlength="2000"
+      placeholder={
+        submit ? 'Describe the steps and the outcome' : 'What have you tried so far? What would help?'
+      }
+    ></textarea>
+  </label>
+  <button class="button primary" type="submit">
+    {submit ? 'Submit your method' : 'Send request'}
+    <Arrow size={18} />
+  </button>
+</form>
+{mailto && <MailtoScript />}

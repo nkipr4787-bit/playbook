@@ -1,0 +1,30 @@
+---
+import Clock from 'lucide-astro/Clock3'
+import Level from 'lucide-astro/ChartNoAxesColumnIncreasing'
+import Star from 'lucide-astro/Star'
+const { book: b, compact = false } = Astro.props
+const duration = b.time_to_run || 'Varies'
+const shortTime = duration
+  .split(',')[0]
+  .replace(/^Varies\b.*/i, 'Varies')
+  .replace(/^.*\bseveral\b.*\bsessions\b.*/i, '2+ sessions')
+  .replace(/^Approximately /i, '')
+  .replace(/(\d)[ -]minutes?\b.*/i, '$1 min')
+  .replace(/^One (?:.+? )?(session|chat)\b.*/i, '1 $1')
+const previewTime = shortTime.length > 12 ? 'See timing' : shortTime
+---
+
+<div class="stats">
+  <span title={compact ? duration : undefined}>
+    <Clock size={15} />
+    <span class="duration">{compact ? previewTime : duration}</span>
+  </span>
+  <span>
+    <Level size={17} stroke-width={2.5} />
+    {b.difficulty}
+  </span>
+  <span title="Quality score out of 100" aria-label={`Quality score ${Number.isFinite(Number(b.quality_score)) ? Math.round(Number(b.quality_score)) : "unknown"} out of 100`}>
+    <Star size={15} fill="currentColor" />
+    {Number.isFinite(Number(b.quality_score)) ? Math.round(Number(b.quality_score)) : "–"}
+  </span>
+</div>

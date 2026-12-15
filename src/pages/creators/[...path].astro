@@ -1,0 +1,115 @@
+---
+import { withBase } from '../../lib/catalog.mjs'
+import Layout from '../../components/Layout.astro'
+import Avatar from '../../components/Avatar.astro'
+import Card from '../../components/Card.astro'
+import Pager from '../../components/Pager.astro'
+import Download from 'lucide-astro/Download'
+import External from 'lucide-astro/ArrowUpRight'
+import { catalog, pages, safeURL } from '../../lib/catalog.mjs'
+export function getStaticPaths() {
+  const { creators, channels } = catalog()
+  const directory = [...creators.values()].sort((a, b) => a.name.localeCompare(b.name))
+  const paths = pages(directory, '/creators/').map((page) => ({
+    params: { path: page.number === 1 ? undefined : String(page.number) },
+    props: { page },
+  }))
+  for (const [slug, list] of channels) {
+    for (const page of pages(list, '/creators/' + slug + '/')) {
+      paths.push({
+        params: { path: slug + (page.number === 1 ? '' : '/' + page.number) },
+        props: { page, creator: creators.get(slug) },
+      })
+    }
+  }
+  return paths
+}
+const { page, creator: c } = Astro.props
+const title = c ? c.name + ' playbooks' : 'Creators'
+const count = (n) => n + ' playbook' + (n === 1 ? '' : 's')
+---
+
+<Layout
+  title={title + (page.number > 1 ? ' · Page ' + page.number : '')}
+  description={c?.bio_short || 'Browse creators and discover playbooks based on their public work.'}
+  schema={{ '@type': 'CollectionPage' }}
+>
+  {c ? (
+    <>
+      <div class="intro">
+        <a class="link" href={withBase("/creators/")}>
+          ← All creators
+        </a>
+        <div class="channel">
+          <Avatar creator={c} size={88} />
+          <div>
+            <h1>{c.name}</h1>
+            <p>{c.bio_short}</p>
+            <div class="platforms">
+              {c.platforms.map((p) => (
+                <a href={safeURL(p.url)} class="link">
+                  {p.platform} · {p.handle}
+                  <External size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p class="fine">
+          Curated from {c.name}'s public work. Not affiliated with or endorsed by {c.name}.
+        </p>
+      </div>
+      <div class="pack subhead">
+        <h2>{count(c.playbook_count)}</h2>
+        <a
+          class="button primary"
+          href={withBase('/creators/' + c.slug + '/pack.zip')}
+          download={c.slug + '-skills.zip'}
+        >
+          <Download size={18} />
+          Download skill pack (.zip)
+        </a>
+      </div>
+      <div class="grid">
+        {page.items.map((book) => (
+          <Card book={book} />
+        ))}
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="intro">
+        <h1>Creators</h1>
+        <p>Explore the people behind the methods.</p>
+      </div>
+      <div class="grid">
+        {page.items.map((person) => (
+          <article class="card person">
+            <Avatar creator={person} size={72} />
+            <h2>
+              <a class="stretch" href={withBase('/creators/' + person.slug + '/')}>
+                {person.name}
+              </a>
+            </h2>
+            <p>{person.bio_short}</p>
+            <strong>{count(person.playbook_count)}</strong>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+  <Pager page={page} />
+</Layout>
+
+<style>
+  .pack {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    justify-content: space-between;
+  }
+  .pack .button {
+    border-radius: 12px;
+  }
+</style>

@@ -1,0 +1,209 @@
+---
+import { withBase } from '../../lib/catalog.mjs'
+import Layout from '../../components/Layout.astro'
+import Avatar from '../../components/Avatar.astro'
+import Row from '../../components/Row.astro'
+import Stats from '../../components/Stats.astro'
+import Right from 'lucide-astro/ChevronRight'
+import Down from 'lucide-astro/ChevronDown'
+import Copy from 'lucide-astro/Copy'
+import Download from 'lucide-astro/Download'
+import File from 'lucide-astro/FileText'
+import External from 'lucide-astro/ArrowUpRight'
+import { catalog, categoryURL, loadFiles, related, safeURL } from '../../lib/catalog.mjs'
+import { coverSVG } from '../../lib/visuals.mjs'
+import { preview, render } from '../../lib/files.mjs'
+export function getStaticPaths() {
+  return catalog().ranked.map(({ slug }) => ({ params: { slug } }))
+}
+const b = catalog().books.get(Astro.params.slug)
+const { playbook_md, sources } = loadFiles(b.slug)
+const c = catalog().creators.get(b.creator_slug)
+const steps = preview(playbook_md)
+const schema = {
+  '@type': 'CreativeWork',
+  headline: b.title,
+  datePublished: b.created_at,
+  dateModified: b.updated_at,
+  isAccessibleForFree: true,
+  version: b.version,
+  keywords: b.tags,
+  image: new URL('/og.png', Astro.site),
+  citation: sources.map((s) => ({
+    '@type': 'CreativeWork',
+    name: s.title,
+    url: safeURL(s.url),
+    author: { '@type': 'Person', name: c.name },
+  })),
+}
+function timestamp(source, t) {
+  const url = safeURL(source.url)
+  if (!url || !/youtu\.be|youtube\.com/.test(url)) return url
+  const seconds = t.split(':').reduce((n, v) => 60 * n + parseInt(v), 0)
+  return url + (url.includes('?') ? '&' : '?') + 't=' + seconds + 's'
+}
+const updated = new Date(b.updated_at).toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const others = related(b)
+const attribution = `Curated from ${b.creator_name}'s public work. Not affiliated with or endorsed by ${b.creator_name}.`
+---
+
+<Layout
+  title={b.title + ' · ' + b.creator_name}
+  description={b.outcome + ' ' + b.description}
+  schema={schema}
+>
+  <article data-pagefind-body class="detail" data-slug={b.slug} data-pagefind-meta="slug[data-slug]">
+    <div class="crumb">
+      <a href={withBase("/")}>Explore</a>
+      <Right size={16} />
+      <a data-pagefind-meta="category" href={withBase(categoryURL(b.category))}>
+        {b.category}
+      </a>
+    </div>
+    <div class="summary">
+      <h1 data-pagefind-meta="title">{b.title}</h1>
+      <p class="lead" data-pagefind-meta="outcome">
+        {b.outcome}
+      </p>
+      <a class="by" href={withBase('/creators/' + c.slug + '/')}>
+        <Avatar creator={c} size={36} />
+        <span data-pagefind-meta="creator">{b.creator_name}</span>
+        <Right size={16} />
+      </a>
+      <span hidden>
+        {b.subcategory} {b.tags.join(' ')}
+      </span>
+    </div>
+    <aside data-pagefind-ignore>
+      <div class="panel">
+        <Fragment set:html={coverSVG(b)} />
+        <div class="download">
+          <Stats book={b} />
+          <button class="button primary" id="copy">
+            <Copy size={18} />
+            <span aria-live="polite">Copy prompt</span>
+          </button>
+          <p class="fine">Paste into your agent to start.</p>
+          <textarea hidden id="manual" readonly aria-label="Copy prompt manually"></textarea>
+          <h2>Download files</h2>
+          {[
+            ['PLAYBOOK.md', 'Any agent'],
+            ['SKILL.md', 'Agent skills'],
+            [b.slug + '.txt', 'ChatGPT'],
+          ].map(([file, label]) => (
+            <a class="download-link" href={withBase('/p/' + b.slug + '/' + file)} download={file}>
+              <File size={19} />
+              <span>
+                {file}
+                <small>{label}</small>
+              </span>
+              <Download size={18} />
+            </a>
+          ))}
+          <p class="version">
+            Version {b.version} · Updated <time datetime={b.updated_at}>{updated}</time>
+          </p>
+        </div>
+      </div>
+    </aside>
+    <div class="content">
+      <p>{b.description}</p>
+      <section data-pagefind-ignore>
+        <h2>How to use</h2>
+        <ol class="instructions">
+          <li>Copy the prompt or download a file.</li>
+          <li>Paste it into a new chat or add the skill to your agent.</li>
+          <li>Answer the opening questions and work through the steps.</li>
+        </ol>
+        <a href={withBase("/guide/")} class="link">
+          See setup instructions <Right size={17} />
+        </a>
+      </section>
+      <section>
+        <h2>What your agent will ask</h2>
+        <ul>
+          {b.questions_asked.map((q) => (
+            <li>{q}</li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Steps at a glance</h2>
+        {steps.length ? (
+          <ol>
+            {steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        ) : (
+          <p>Follow the {b.steps_count} steps in the full playbook below.</p>
+        )}
+        <details>
+          <summary>
+            Read the full playbook <Down size={19} />
+          </summary>
+          <div class="markdown" set:html={render(playbook_md)} />
+        </details>
+      </section>
+      <section id="sources">
+        <h2>Sources &amp; evidence</h2>
+        {b.tags.includes('sample') && (
+          <p class="notice">Sample playbook. Scores and any video timestamps are illustrative.</p>
+        )}
+        {sources.map((s) => (
+          <div class="source">
+            <a href={safeURL(s.url)} class="link">
+              {s.title}
+              <External size={18} />
+            </a>
+            <p class="fine">{[s.platform, s.published_at].filter(Boolean).join(' · ')}</p>
+            {(s.timestamps || []).map(({ t, claim }) => (
+              <p class="stamp">
+                <a class="link" href={timestamp(s, t)}>
+                  {t}
+                </a>{' '}
+                {claim}
+              </p>
+            ))}
+          </div>
+        ))}
+        <p class="fine attribution">{attribution}</p>
+      </section>
+    </div>
+  </article>
+  {others.length > 0 && <Row title="Related playbooks" books={others} />}
+</Layout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy')!
+  const status = button.querySelector('span')!
+  const manual = document.querySelector<HTMLTextAreaElement>('#manual')!
+  button.onclick = async () => {
+    let prompt = ''
+    try {
+      const response = await fetch(
+        button.closest('aside')!.querySelector<HTMLAnchorElement>('[download]')!.href,
+      )
+      if (!response.ok) throw Error()
+      prompt =
+        'Run this playbook with me. Start by asking the intake questions one at a time.\n\n' +
+        (await response.text())
+      await navigator.clipboard.writeText(prompt)
+      status.textContent = 'Copied!'
+      setTimeout(() => (status.textContent = 'Copy prompt'), 2500)
+    } catch {
+      if (!prompt) {
+        status.textContent = 'Try again or download below'
+        return
+      }
+      manual.hidden = false
+      manual.value = prompt
+      manual.select()
+      status.textContent = 'Copy selected text below'
+    }
+  }
+</script>

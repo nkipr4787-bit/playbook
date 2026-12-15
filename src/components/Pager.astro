@@ -1,0 +1,20 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+const { page } = Astro.props
+---
+
+{(page.next || page.previous) && (
+  <div class="pager">
+    {page.previous && (
+      <a href={withBase(page.previous)} rel="prev" class="link">
+        ← Previous
+      </a>
+    )}
+    <span>Page {page.number}</span>
+    {page.next && (
+      <a href={withBase(page.next)} rel="next" class="link">
+        Next →
+      </a>
+    )}
+  </div>
+)}

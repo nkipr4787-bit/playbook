@@ -1,0 +1,80 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Layout from '../components/Layout.astro'
+---
+
+<Layout
+  title="How to use a playbook in ChatGPT, Claude, Codex or Grok Bot"
+  description="Copy a prompt, use a project or install a reusable SKILL.md in your AI agent."
+>
+  <article class="prose">
+    <h1>How to use a playbook</h1>
+    <p class="lead">
+      Open a playbook, choose <strong>Copy prompt</strong> and paste it into a new conversation. Your
+      agent will ask a few questions before you start.
+    </p>
+    <p>
+      For a reusable setup, choose your agent. Read the full playbook before installing it and share only
+      the information needed for the task.
+    </p>
+    <section>
+      <h2>ChatGPT</h2>
+      <p>
+        Paste the copied prompt, or open the .txt download and paste the text into a chat. Send your
+        message and answer the first question.
+      </p>
+      <p>
+        To reuse it, add PLAYBOOK.md to a project. In project instructions, ask ChatGPT to follow that
+        file and begin with intake. You can also paste the method into the Instructions field of a custom
+        GPT if you have GPT creation access.
+      </p>
+      <a class="link" href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">
+        ChatGPT Projects guide ↗
+      </a>
+    </section>
+    <section>
+      <h2>Claude</h2>
+      <p>
+        Add PLAYBOOK.md to a Claude Project’s knowledge and ask Claude to run the file in a new project
+        chat.
+      </p>
+      <p>
+        For a reusable skill, download SKILL.md. Make a folder matching the <code>name</code> at the top
+        of the file and put SKILL.md inside. Zip that folder. In Claude’s Skills settings, upload the ZIP
+        and enable the skill. Ask for it by name.
+      </p>
+      <a class="link" href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">
+        Claude Skills guide ↗
+      </a>
+    </section>
+    <section>
+      <h2>Codex</h2>
+      <p>
+        Save the skill at <code>~/.agents/skills/&lt;name&gt;/SKILL.md</code> using the name in the file.
+        If your installation uses the older <code>~/.codex/skills/</code> directory, put the same folder
+        there. Start a fresh session and invoke it with <code>$&lt;name&gt;</code>.
+      </p>
+      <p>
+        For a repository, you can instead keep PLAYBOOK.md in the project and add a line to its AGENTS.md
+        telling Codex when to follow it. Preserve existing instructions.
+      </p>
+      <a class="link" href="https://developers.openai.com/codex/skills/">
+        Codex skills guide ↗
+      </a>
+    </section>
+    <section>
+      <h2>Grok Bot</h2>
+      <p>
+        On a Grok Bot host with filesystem access, put the download in{' '}
+        <code>~/agent-data/workflows/&lt;name&gt;/SKILL.md</code>. Match the folder to the skill name and
+        ask the bot to run that workflow. If you only have chat access, paste the copied prompt.
+      </p>
+      <a class="link" href="https://microsoft.github.io/apm/reference/targets-matrix/#grok-bot">
+        Grok Bot skill paths ↗
+      </a>
+    </section>
+    <a href={withBase("/")} class="button primary">
+      Explore playbooks
+    </a>
+  </article>
+</Layout>

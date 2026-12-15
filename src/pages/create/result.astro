@@ -1,0 +1,109 @@
+---
+import Layout from '../../components/Layout.astro'
+import Lock from 'lucide-astro/LockKeyhole'
+import Download from 'lucide-astro/Download'
+import File from 'lucide-astro/FileText'
+---
+
+<Layout privatePage title="Private playbook" description="Access your private playbook files.">
+  <div class="results">
+    <div class="intro" aria-live="polite">
+      <p class="fine">
+        <Lock size={16} /> Private playbook
+      </p>
+      <h1>Opening your playbook…</h1>
+      <p id="detail"></p>
+      <p class="fine" id="attribution"></p>
+    </div>
+    <a hidden id="status" class="link">
+      Check request status
+    </a>
+    <div id="files" class="panel download" hidden>
+      <h2>Download files</h2>
+      {[
+        ['PLAYBOOK.md', 'Any agent'],
+        ['SKILL.md', 'Agent skills'],
+        ['playbook.txt', 'ChatGPT'],
+        ['sources.json', 'Sources and evidence'],
+      ].map(([file, label]) => (
+        <a class="download-link" download={file}>
+          <File size={19} />
+          <span>
+            {file}
+            <small>{label}</small>
+          </span>
+          <Download size={18} />
+        </a>
+      ))}
+      <details>
+        <summary>Read the playbook</summary>
+        <pre></pre>
+      </details>
+    </div>
+    <noscript>Enable JavaScript to open your private link.</noscript>
+  </div>
+</Layout>
+
+<script>
+  import { api, ApiError, jobLink } from '../../lib/premium'
+  const params = new URLSearchParams(location.search)
+  const id = params.get('job')
+  const token = params.get('token')
+  const title = document.querySelector('h1')!
+  const detail = document.querySelector('#detail')!
+  const panel = document.querySelector<HTMLElement>('#files')!
+  async function load() {
+    if (!id || !token) {
+      title.textContent = 'This private link is incomplete'
+      detail.textContent = 'Open the full link from your request status page.'
+      return
+    }
+    try {
+      const data = await api(
+        'jobs/' + encodeURIComponent(id) + '/result?token=' + encodeURIComponent(token),
+      )
+      title.textContent = data.title
+      detail.textContent =
+        (data.mock ? 'Test files only. ' : 'Quality score ' + data.quality_score + '/100. ') +
+        'Bookmark this private link. Anyone with the link can access these files.'
+      document.querySelector('#attribution')!.textContent = data.attribution
+      panel.querySelector('pre')!.textContent = data.files['PLAYBOOK.md']
+      for (const link of panel.querySelectorAll<HTMLAnchorElement>('a[download]')) {
+        const type = link.download.endsWith('.json') ? 'application/json' : 'text/plain;charset=utf-8'
+        link.href = URL.createObjectURL(new Blob([data.files[link.download]], { type }))
+      }
+      panel.hidden = false
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 409) {
+        try {
+          sessionStorage.setItem('playbook:' + id, token)
+        } catch {}
+        title.textContent = 'Your playbook isn’t ready yet'
+        detail.textContent = 'Keep this private link to download your files when they’re ready.'
+        const status = document.querySelector<HTMLAnchorElement>('#status')!
+        status.href = jobLink('status', id)
+        status.hidden = false
+        return
+      }
+      title.textContent = 'We couldn’t open this playbook'
+      detail.textContent =
+        error instanceof ApiError && [403, 404].includes(error.status)
+          ? 'Check your private link and make sure it’s complete.'
+          : 'Please try reloading the page in a moment.'
+    }
+  }
+  load()
+</script>
+<style>
+  h1 {
+    margin-top: var(--u);
+  }
+  .download h2 {
+    margin-top: 0;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+  }
+</style>

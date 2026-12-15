@@ -1,0 +1,143 @@
+---
+import { withBase } from '../../lib/catalog.mjs'
+import Layout from '../../components/Layout.astro'
+import Lock from 'lucide-astro/LockKeyhole'
+---
+
+<Layout privatePage title="Request status" description="Check progress on your private playbook.">
+  <div class="prose" aria-live="polite">
+    <p class="fine">
+      <Lock size={16} /> Private playbook
+    </p>
+    <h1>Checking your request…</h1>
+    <p class="lead" id="detail"></p>
+    <a hidden class="button primary" id="open">
+      Open my playbook
+    </a>
+    <button hidden class="button primary" id="pay">
+      Continue to checkout
+    </button>
+    <a hidden class="link" id="restart" href={withBase("/create/")}>
+      Make a new request
+    </a>
+    <p class="fine" id="hint"></p>
+    <a hidden class="link" id="support" href={withBase("/request/")}>
+      Request help
+    </a>
+    <noscript>Enable JavaScript to check your request.</noscript>
+  </div>
+</Layout>
+
+<script>
+  import { api, ApiError, checkout, jobLink, PAYMENTS_ENABLED } from '../../lib/premium'
+  const states = {
+    received: ['Request received', 'We have your brief and will review it shortly.'],
+    moderating: ['Reviewing your request', 'We’re checking that we can help with your goal.'],
+    rejected: [
+      'We can’t fulfill this request',
+      'You haven’t been charged. Try a different goal that uses public information and respects others’ privacy.',
+    ],
+    awaiting_payment: [
+      'Waiting for payment',
+      'If you just paid, give us a moment to confirm your payment.',
+    ],
+    queued: [
+      'Your request is in line',
+      'Your playbook will start with a search for relevant public sources.',
+    ],
+    researching: [
+      'Finding sources',
+      'We’re looking for public videos, posts and articles that match your goal.',
+    ],
+    writing: [
+      'Writing your playbook',
+      'We’re turning the research into steps your agent can follow with you.',
+    ],
+    qa: [
+      'Checking your playbook',
+      'We’re reviewing the steps and sources and preparing your downloads.',
+    ],
+    done: [
+      'Your playbook is ready',
+      'Save the private link on the next page. Anyone with it can download your files.',
+    ],
+    failed: [
+      'We couldn’t finish your playbook',
+      'Include your request ID in the details when requesting help. Keep your private link to yourself.',
+    ],
+  } as const
+  const params = new URLSearchParams(location.search)
+  const id = params.get('job')
+  const title = document.querySelector('h1')!
+  const detail = document.querySelector('#detail')!
+  const hint = document.querySelector('#hint')!
+  const open = document.querySelector<HTMLAnchorElement>('#open')!
+  const pay = document.querySelector<HTMLButtonElement>('#pay')!
+  const restart = document.querySelector<HTMLElement>('#restart')!
+  let token: string | null = null
+  try {
+    token = sessionStorage.getItem('playbook:' + id)
+  } catch {}
+  function show(heading: string, copy: string) {
+    title.textContent = heading
+    detail.textContent = copy
+  }
+  pay.onclick = async () => {
+    pay.disabled = true
+    try {
+      await checkout(id!, token!)
+    } catch {
+      hint.textContent = 'Checkout isn’t available right now. Please try again later.'
+      pay.disabled = false
+    }
+  }
+  async function poll() {
+    if (!id) {
+      show('Missing request ID', 'Open the full status link for your request.')
+      restart.hidden = false
+      return
+    }
+    try {
+      const { state }: { state: keyof typeof states } = await api('jobs/' + encodeURIComponent(id))
+      const [heading, copy] = states[state]
+      if (title.textContent !== heading) show(heading, copy)
+      pay.hidden = state !== 'awaiting_payment' || !PAYMENTS_ENABLED || !token
+      if (state === 'rejected') {
+        restart.hidden = false
+        return
+      }
+      if (state === 'failed') {
+        hint.textContent = 'Request ID — ' + id
+        document.querySelector<HTMLAnchorElement>('#support')!.hidden = false
+        return
+      }
+      if (state === 'done') {
+        if (token) {
+          open.href = jobLink('result', id, token)
+          open.hidden = false
+        } else {
+          detail.textContent =
+            'Return to the tab where you started your request or use your saved private link to open the files.'
+        }
+        hint.textContent = ''
+        return
+      }
+      if (state === 'awaiting_payment' && (params.has('cancelled') || params.has('retry'))) {
+        detail.textContent = params.has('cancelled')
+          ? 'Checkout was cancelled. Resume when you’re ready.'
+          : 'Checkout couldn’t open. Please try again later.'
+      }
+      if (!hint.textContent)
+        hint.textContent = 'Keep this tab open for your private link. This page updates automatically.'
+      setTimeout(poll, 3000)
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) {
+        show('Request not found', 'Check that you opened the complete status link.')
+        return
+      }
+      show('Having trouble connecting', 'We’ll try checking your request again shortly.')
+      setTimeout(poll, 10000)
+    }
+  }
+  poll()
+</script>

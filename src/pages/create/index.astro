@@ -1,0 +1,291 @@
+---
+import { withBase } from '../../lib/catalog.mjs'
+import Layout from '../../components/Layout.astro'
+import NetlifyFields from '../../components/NetlifyFields.astro'
+import { PAYMENTS_ENABLED } from '../../lib/premium'
+import MailtoScript from '../../components/MailtoScript.astro'
+import { FORM_MODE, FORM_EMAIL } from '../../lib/forms.mjs'
+const mailto = FORM_MODE === 'mailto' && !PAYMENTS_ENABLED
+import Lock from 'lucide-astro/LockKeyhole'
+import Book from 'lucide-astro/BookOpen'
+import Check from 'lucide-astro/CircleCheck'
+import Download from 'lucide-astro/Download'
+import Arrow from 'lucide-astro/ArrowRight'
+---
+
+<Layout
+  title="Make my playbook"
+  description="Describe your goal and get a private, source-backed playbook for your AI agent."
+>
+  <div class="builder">
+    <div class="intro">
+      <span class="premium">
+        <Lock size={16} /> Playbook Premium
+      </span>
+      <h1>Make my playbook</h1>
+      <p>
+        Tell us what you want to do. We’ll turn public sources into a step-by-step plan you can run with
+        your AI agent.
+      </p>
+    </div>
+    <form
+      class="contact"
+      method={mailto ? 'GET' : 'POST'}
+      name={PAYMENTS_ENABLED || mailto ? undefined : 'make-my-playbook'}
+      data-mailto={mailto ? 'Playbook: early access' : undefined}
+      action={mailto ? 'mailto:' + FORM_EMAIL : PAYMENTS_ENABLED ? undefined : withBase('/thanks/?from=create')}
+    >
+      {!PAYMENTS_ENABLED && !mailto && <NetlifyFields name="make-my-playbook" />}
+      <label>
+        What do you need help with?
+        <textarea
+          name="need"
+          required
+          maxlength="2000"
+          rows="3"
+          placeholder="I’m launching a newsletter and have a small audience on LinkedIn."
+        ></textarea>
+      </label>
+      <label>
+        What would success look like?
+        <input
+          name="outcome"
+          required
+          maxlength="500"
+          placeholder="Get my first 100 subscribers in a month"
+        />
+      </label>
+      <div class="pair">
+        <label>
+          Platforms (optional)
+          <input name="platforms" maxlength="200" placeholder="YouTube, Instagram, X" />
+        </label>
+        <label>
+          Creators (optional)
+          <input name="seed_creators" maxlength="200" placeholder="Names or public handles" />
+        </label>
+      </div>
+      <div class="pair">
+        <label>
+          Which agent do you use?
+          <input name="agent" required maxlength="100" placeholder="ChatGPT, Claude, Codex…" />
+        </label>
+        <label>
+          Email
+          <input
+            name="email"
+            required
+            maxlength="254"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+        </label>
+      </div>
+      <p class="fine">Leave out sensitive details. We may use your brief to search public sources.</p>
+      <button class="button primary" type="submit" disabled={PAYMENTS_ENABLED}>
+        {PAYMENTS_ENABLED ? 'Continue to checkout' : 'Early access — join the list'}
+        <Arrow size={18} />
+      </button>
+      <p role="status" class="fine" id="message">
+        {PAYMENTS_ENABLED
+          ? 'We’ll review your request before checkout. Return in this tab to access your files.'
+          : 'Join the list for launch updates. No payment today.'}
+      </p>
+      {PAYMENTS_ENABLED && <noscript>Enable JavaScript to continue to checkout.</noscript>}
+    </form>
+    {mailto && <MailtoScript />}
+    {/* Register the early-access fields in built HTML, independently of checkout and client scripts. */}
+    {!mailto && <form
+      hidden
+      name="make-my-playbook"
+      method="POST"
+      data-netlify={mailto ? undefined : 'true'}
+      netlify-honeypot={mailto ? undefined : 'bot-field'}
+      action={withBase("/thanks/?from=create")}
+    >
+      <NetlifyFields name="make-my-playbook" />
+      <textarea name="need"></textarea>
+      <input name="outcome" />
+      <input name="platforms" />
+      <input name="seed_creators" />
+      <input name="agent" />
+      <input name="email" type="email" />
+    </form>}
+    <aside class="panel">
+      <h2>What you’ll get</h2>
+      <div>
+        <Book />
+        <p>
+          <strong>Public sources</strong>We’ll look for relevant videos, posts and articles, with links
+          to the originals.
+        </p>
+      </div>
+      <div>
+        <Check />
+        <p>
+          <strong>A plan for your goal</strong>Your agent will ask a few questions, then guide you
+          through a quality-checked plan.
+        </p>
+      </div>
+      <div>
+        <Download />
+        <p>
+          <strong>Private downloads</strong>Get the playbook, agent skill, plain text and source list via
+          a private link.
+        </p>
+      </div>
+      <p class="fine">
+        Prefer a free library addition? <a href={withBase("/request/")}>Suggest a playbook</a>.
+      </p>
+    </aside>
+  </div>
+</Layout>
+
+<script>
+  import { api, ApiError, API_BASE, PAYMENTS_ENABLED, checkout, jobLink } from '../../lib/premium'
+  const form = document.querySelector<HTMLFormElement>('.builder form')!
+  const button = form.querySelector('button')!
+  const message = document.querySelector('#message')!
+  button.disabled = false
+  if (PAYMENTS_ENABLED || API_BASE)
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      if (button.disabled) return
+      const values = new FormData(form)
+      if (values.get('bot-field')) return
+      const field = (name: string) => String(values.get(name) || '').trim()
+      const list = (name: string) =>
+        field(name)
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      const brief = {
+        need: field('need'),
+        outcome: field('outcome'),
+        platforms: list('platforms'),
+        seed_creators: list('seed_creators'),
+        agent: field('agent'),
+        email: field('email'),
+      }
+      if (
+        !brief.need ||
+        !brief.outcome ||
+        !brief.agent ||
+        brief.platforms.length > 12 ||
+        brief.seed_creators.length > 12
+      ) {
+        message.textContent =
+          'Complete the required fields and include up to 12 platforms and 12 creators.'
+        return
+      }
+      button.disabled = true
+      message.textContent = PAYMENTS_ENABLED ? 'Reviewing your request…' : 'Joining the list…'
+      try {
+        if (!PAYMENTS_ENABLED) {
+          await api('interest', brief)
+          form.reset()
+          message.textContent = 'You’re on the list. We’ll let you know when private playbooks launch.'
+          return
+        }
+        const { id, token, state } = await api('jobs', brief)
+        if (token) {
+          try {
+            sessionStorage.setItem('playbook:' + id, token)
+          } catch {
+            message.textContent =
+              'Enable storage for this site so you can access your files after checkout.'
+            button.disabled = false
+            return
+          }
+        }
+        if (state === 'awaiting_payment') {
+          message.textContent = 'Opening Stripe Checkout…'
+          try {
+            await checkout(id, token)
+            return
+          } catch {
+            location.assign(jobLink('status', id) + '&retry=1')
+            return
+          }
+        }
+        location.assign(jobLink('status', id))
+      } catch (error) {
+        message.textContent =
+          error instanceof ApiError && error.status === 400
+            ? 'Check the form fields and try again.'
+            : 'We couldn’t submit your request. Please try again later.'
+        button.disabled = false
+      }
+    })
+</script>
+
+<style>
+  .builder {
+    max-width: 1040px;
+    margin: auto;
+  }
+  .intro {
+    margin-bottom: 0;
+  }
+  .premium {
+    display: flex;
+    align-items: center;
+    gap: var(--u);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .fine {
+    margin-top: 12px;
+  }
+  .button {
+    margin-top: var(--s3);
+    min-height: 48px;
+  }
+  aside {
+    padding: var(--s3);
+    margin-top: var(--s4);
+    font-size: 15px;
+  }
+  aside h2 {
+    font-size: 20px;
+  }
+  aside div {
+    display: flex;
+    gap: 12px;
+    margin: var(--s3) 0;
+  }
+  aside svg,
+  aside a {
+    color: var(--blue);
+  }
+  strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  aside .fine {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s2);
+  }
+  @media (min-width: 620px) {
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s2);
+    }
+  }
+  @media (min-width: 900px) {
+    .builder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      column-gap: var(--s8);
+      align-items: start;
+    }
+    .intro {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

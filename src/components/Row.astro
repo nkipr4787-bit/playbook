@@ -1,0 +1,59 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Card from './Card.astro'
+import Left from 'lucide-astro/ChevronLeft'
+import Right from 'lucide-astro/ChevronRight'
+const { books, title, url } = Astro.props
+---
+
+<section class="row" aria-label={title}>
+  <div class="row-head">
+    <h2>
+      <slot />
+      {title}
+    </h2>
+    {url && (
+      <a class="link" href={withBase(url)}>
+        View all <Right size={17} />
+      </a>
+    )}
+    <div class="controls">
+      <button class="icon prev" aria-label={'Previous in ' + title} disabled>
+        <Left size={19} />
+      </button>
+      <button class="icon next" aria-label={'Next in ' + title}>
+        <Right size={19} />
+      </button>
+    </div>
+  </div>
+  <div class="track">
+    {books.slice(0, 12).map((b) => (
+      <Card book={b} />
+    ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+    const track = row.querySelector<HTMLElement>('.track')!
+    const [prev, next] = row.querySelectorAll<HTMLButtonElement>('button')
+    function update() {
+      const end = track.scrollWidth - track.clientWidth
+      row.querySelector<HTMLElement>('.controls')!.hidden = end < 2
+      prev.disabled = track.scrollLeft < 2
+      next.disabled = track.scrollLeft >= end - 2
+    }
+    function advance(direction: number) {
+      const cards = track.children
+      if (cards.length > 1)
+        track.scrollBy({
+          left:
+            direction * ((cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft),
+        })
+    }
+    prev.onclick = () => advance(-1)
+    next.onclick = () => advance(1)
+    track.addEventListener('scroll', update, { passive: true })
+    new ResizeObserver(update).observe(track)
+    update()
+  })
+</script>

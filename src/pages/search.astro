@@ -1,0 +1,100 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Layout from '../components/Layout.astro'
+import Search from '../components/Search.astro'
+import Card from '../components/Card.astro'
+import { catalog } from '../lib/catalog.mjs'
+---
+
+<Layout
+  title="Search playbooks"
+  description="Search for a goal, creator, topic or step across the free Playbook library."
+>
+  <div class="intro search-intro">
+    <h1>Search playbooks</h1>
+    <Search />
+  </div>
+  <div id="suggestions">
+    <h2 class="subhead">Popular playbooks</h2>
+    <div class="grid">
+      {catalog()
+        .ranked.slice(0, 4)
+        .map((book) => (
+          <Card book={book} />
+        ))}
+    </div>
+  </div>
+  <div class="results">
+    <h2 id="status" aria-live="polite"></h2>
+    <div id="matches"></div>
+    <button class="button" hidden id="more">
+      Show more
+    </button>
+  </div>
+  <noscript>
+    Search requires JavaScript. You can browse categories on the{' '}
+    <a href={withBase("/")} class="link">
+      home page
+    </a>
+    .
+  </noscript>
+</Layout>
+<script>
+  import { coverSVG } from '../lib/visuals.mjs'
+  const pagefind = import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/pagefind.js'
+  const input = document.querySelector<HTMLInputElement>('.search input')!
+  const status = document.querySelector<HTMLElement>('#status')!
+  const matches = document.querySelector<HTMLElement>('#matches')!
+  const more = document.querySelector<HTMLButtonElement>('#more')!
+  const suggestions = document.querySelector<HTMLElement>('#suggestions')!
+  const query = new URLSearchParams(location.search).get('q')?.trim() || ''
+  input.value = query
+  if (!query) input.focus({ preventScroll: true })
+  async function search() {
+    suggestions.hidden = true
+    status.textContent = 'Searching…'
+    try {
+      const engine = await import(/* @vite-ignore */ pagefind)
+      const { results } = await engine.search(query)
+      let offset = 0
+      async function show() {
+        more.disabled = true
+        const batch = await Promise.all(results.slice(offset, offset + 12).map((item) => item.data()))
+        for (const { url, meta } of batch) {
+          const a = document.createElement('a')
+          a.href =
+            url.startsWith('/') && !url.startsWith(import.meta.env.BASE_URL)
+              ? import.meta.env.BASE_URL.replace(/\/$/, '') + url
+              : url
+          a.innerHTML = coverSVG(meta)
+          const body = document.createElement('div')
+          const name = document.createElement('h3')
+          name.textContent = meta.title
+          const by = document.createElement('small')
+          by.textContent = meta.creator + ' · ' + meta.category
+          const text = document.createElement('p')
+          text.textContent = meta.outcome
+          body.append(by, name, text)
+          a.append(body)
+          matches.append(a)
+        }
+        offset += batch.length
+        more.disabled = false
+        more.hidden = offset >= results.length
+      }
+      await show()
+      status.textContent = results.length
+        ? results.length + ' result' + (results.length === 1 ? '' : 's') + ' for “' + query + '”'
+        : 'No matches for “' + query + '”. Try a topic or creator.'
+      more.onclick = () =>
+        show().catch(() => {
+          more.textContent = 'Retry'
+          more.disabled = false
+        })
+    } catch {
+      status.textContent = 'Search is unavailable. Try again or browse the library.'
+      suggestions.hidden = false
+    }
+  }
+  if (query) search()
+</script>

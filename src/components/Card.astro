@@ -1,0 +1,25 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import { coverSVG } from '../lib/visuals.mjs'
+import { catalog } from '../lib/catalog.mjs'
+import Avatar from './Avatar.astro'
+import Stats from './Stats.astro'
+const { book: b } = Astro.props
+---
+
+<article class="card">
+  <Fragment set:html={coverSVG(b)} />
+  <div class="card-body">
+    <h3>
+      <a class="stretch" href={withBase('/p/' + b.slug + '/')}>
+        {b.title}
+      </a>
+    </h3>
+    <p>{b.outcome}</p>
+    <a class="by" href={withBase('/creators/' + b.creator_slug + '/')}>
+      <Avatar creator={catalog().creators.get(b.creator_slug)} />
+      {b.creator_name}
+    </a>
+    <Stats book={b} compact />
+  </div>
+</article>

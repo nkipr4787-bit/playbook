@@ -1,0 +1,16 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Layout from '../components/Layout.astro'
+---
+
+<Layout privatePage title="Thank you" description="We received your submission.">
+  <div class="prose">
+    <h1>Thanks for sharing!</h1>
+    <p class="lead">
+      We received your submission. While you’re here, explore the free playbooks you can use today.
+    </p>
+    <a class="button primary" href={withBase("/")}>
+      Explore playbooks
+    </a>
+  </div>
+</Layout>

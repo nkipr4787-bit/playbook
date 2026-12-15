@@ -1,0 +1,42 @@
+---
+import { withBase } from '../../lib/catalog.mjs'
+import Layout from '../../components/Layout.astro'
+import Pager from '../../components/Pager.astro'
+import Card from '../../components/Card.astro'
+import { catalog, pages, categoryURL, slugify } from '../../lib/catalog.mjs'
+export function getStaticPaths() {
+  return [...catalog().categories].flatMap(([name, list]) =>
+    pages(list, categoryURL(name)).map((page) => ({
+      params: { path: slugify(name) + (page.number > 1 ? '/' + page.number : '') },
+      props: { page, name, count: list.length },
+    })),
+  )
+}
+const { page, name, count } = Astro.props
+---
+
+<Layout
+  title={name + ' playbooks' + (page.number > 1 ? ' · Page ' + page.number : '')}
+  description={
+    'Explore free ' +
+    name.toLowerCase() +
+    ' workflows for AI agents, ranked by quality, with step-by-step instructions and creator sources.'
+  }
+  schema={{ '@type': 'CollectionPage' }}
+>
+  <div class="intro">
+    <a class="link" href={withBase("/")}>
+      ← All playbooks
+    </a>
+    <h1>{name}</h1>
+  </div>
+  <h2 class="subhead">
+    {count} {count === 1 ? 'playbook' : 'playbooks'}
+  </h2>
+  <div class="grid">
+    {page.items.map((book) => (
+      <Card book={book} />
+    ))}
+  </div>
+  <Pager page={page} />
+</Layout>

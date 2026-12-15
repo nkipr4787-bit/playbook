@@ -1,0 +1,157 @@
+---
+import { withBase } from '../lib/catalog.mjs'
+import Search from 'lucide-astro/Search'
+import Moon from 'lucide-astro/Moon'
+import Sun from 'lucide-astro/Sun'
+import Menu from 'lucide-astro/Menu'
+import Plus from 'lucide-astro/Plus'
+import '../style.css'
+const { title, description, privatePage = false, schema = {} } = Astro.props
+const full = title + ' | Playbook'
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const image = new URL(withBase('/og.png'), Astro.site)
+const nav = [
+  ['Explore', '/'],
+  ['Creators', '/creators/'],
+  ['How to use', '/guide/'],
+  ['Make my playbook', '/create/'],
+]
+const active = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length).split('/')[1]
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  ...schema,
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {privatePage && <meta name="robots" content="noindex, nofollow" />}
+    {privatePage && <meta name="referrer" content="no-referrer" />}
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase("/mark.svg")} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={active === 'p' ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Playbook" />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(data).replaceAll('<', '\\u003c')}
+    ></script>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme) document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body data-pagefind-ignore={privatePage ? 'all' : undefined}>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a href={withBase("/")} class="brand">
+          <img width="36" height="36" src={withBase("/mark.svg")} alt="" />
+          Playbook
+        </a>
+        <nav id="nav" aria-label="Main">
+          {nav.map(([name, url]) => (
+            <a
+              href={withBase(url)}
+              aria-current={
+                active === url.split('/')[1] || (url === '/' && ['p', 'c'].includes(active))
+                  ? 'page'
+                  : undefined
+              }
+            >
+              {name}
+            </a>
+          ))}
+          <a class="small-only" href={withBase("/request/")}>
+            Request a playbook
+          </a>
+        </nav>
+        <div class="tools">
+          <a class="icon" href={withBase("/search/")} aria-label="Search playbooks">
+            <Search size={21} />
+          </a>
+          <button class="icon" id="theme" aria-label="Toggle light and dark mode">
+            <Moon size={20} />
+            <Sun size={21} />
+          </button>
+          <a href={withBase("/request/")} class="button request">
+            <Plus size={17} />
+            Request a playbook
+          </a>
+          <button
+            class="icon small-only"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+            id="menu"
+          >
+            <Menu size={23} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a href={withBase("/")} class="brand">
+          <img width="28" height="28" src={withBase("/mark.svg")} alt="" />
+          Playbook
+        </a>
+        <a href={withBase("/about/")}>About</a>
+        <a href={withBase("/guide/")}>How to use</a>
+        <a href={withBase("/creators/")}>Creators</a>
+        <a href={withBase("/request/")}>Request a playbook</a>
+        <a href={withBase("/submit/")}>Submit your method</a>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement
+      document.querySelector('#theme')!.addEventListener('click', () => {
+        const next = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark'
+        root.dataset.theme = next
+        try {
+          localStorage.setItem('theme', next)
+        } catch {}
+      })
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!
+      function toggle(open: boolean) {
+        menu.setAttribute('aria-expanded', String(open))
+        document.querySelector('#nav')!.classList.toggle('open', open)
+        if (open) document.querySelector<HTMLAnchorElement>('#nav a')?.focus()
+      }
+      menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'))
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          toggle(false)
+          menu.focus()
+        }
+      })
+      document.addEventListener('click', (e) => {
+        if (!(e.target as Element).closest('header')) toggle(false)
+      })
+    </script>
+  </body>
+</html>

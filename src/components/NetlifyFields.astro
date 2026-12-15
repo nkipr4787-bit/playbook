@@ -1,0 +1,9 @@
+---
+const { name } = Astro.props
+---
+
+<input type="hidden" name="form-name" value={name} />
+<label hidden>
+  Leave this field empty
+  <input name="bot-field" tabindex="-1" autocomplete="off" />
+</label>

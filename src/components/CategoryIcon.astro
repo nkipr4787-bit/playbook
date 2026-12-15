@@ -1,0 +1,17 @@
+---
+import { categoryPath } from '../lib/visuals.mjs'
+const { name, size = 24 } = Astro.props
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d={categoryPath(name)} />
+</svg>
