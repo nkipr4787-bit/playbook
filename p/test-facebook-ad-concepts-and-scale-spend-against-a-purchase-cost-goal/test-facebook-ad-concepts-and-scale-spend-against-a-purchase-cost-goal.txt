@@ -1,0 +1,111 @@
+Paste this into ChatGPT and answer the questions to begin.
+
+TEST FACEBOOK AD CONCEPTS AND SCALE SPEND AGAINST A PURCHASE-COST GOAL
+
+
+PURPOSE
+
+Run creative testing and scaling in the same Facebook campaign. [Source 1, 00:00] Produce a creative test register that records hypotheses and results. [Source 1, 19:30] [Source 1, 23:00] Use spend and purchase costs to decide which concepts to retain or replace. [Source 1, 16:30] Increase the campaign budget while meeting the overall cost-per-purchase goal. [Source 1, 01:30]
+
+
+WHEN TO USE
+
+ * Use for Facebook sales campaigns with multiple creative tests. [Source 1, 06:30] The creator also reports using the approach for lead generation. [Source 1, 06:30]
+ * Have access to the Facebook ad account and website data set. [Source 1, 09:00] Have the destination available for the ad. [Source 1, 12:00]
+ * Use research to develop fresh creative concepts. [Source 1, 25:00] Prepare newly shot content for each concept. [Source 1, 15:00] Have previously successful account copy and headlines available alongside new concept-specific versions. [Source 1, 11:30]
+ * Use Google Sheets to track tests. [Source 1, 19:00] For team production, the creator uses Asana or another board-based product. [Source 1, 23:00] The team uses Frame.io for creative review [Source 1, 24:30] and Adobe software for editing. [Source 1, 25:00]
+
+
+INTAKE QUESTIONS
+
+ 1. Which country, product or product category, business objective and audience are you targeting?
+ 2. What Facebook ad account, website data set, destination URL and purchaser audience can you use?
+ 3. What is your target cost per purchase, current daily campaign budget and brand-specific minimum daily budget?
+ 4. What research, creative concepts, fresh media, previously winning primary text and headlines do you have available?
+ 5. What are the current campaign and ad-set spend, cost per purchase, frequency, launch dates and creative test numbers?
+
+
+BRANCHING PLAN BASED ON ANSWERS
+
+ * If targeting multiple countries, create separate campaigns for each country. [Source 1, 07:00] If promoting distinct products, give each its own campaign. [Source 1, 06:30] If a category contains similarly priced products, such as T-shirts, group them and promote the top two or three best sellers. [Source 1, 07:00] Separate men's and women's collections into their own campaigns in the clothing example. [Source 1, 07:30]
+ * If the objective is ecommerce, optimize for purchases even when the account has no spending history or conversion data. [Source 1, 09:00] [Source 1, 09:30] Use Shop Now for the demonstrated ecommerce product. [Source 1, 12:00] For lead generation, optimize for leads [Source 1, 09:00] and consider Learn More or Apply Now. [Source 1, 12:00]
+ * If testing video, vary only the opening visual while retaining the text hook and remaining video. [Source 1, 03:30] If testing photos, keep the message consistent across slightly different visuals. [Source 1, 04:30] If a high-spend test damages performance, turn it off before 7 days depending on the severity. [Source 1, 02:30]
+ * If a concept takes over spend and delivers a good purchase cost, leave it running. [Source 1, 01:30] If it fails to outspend the leader but delivers a lower purchase cost, aim to retain it. [Source 1, 16:30] If the leading ad is above target but no replacement has beaten it and the cheaper ad attracts insufficient spend, the creator keeps the leader running without forcing spend. [Source 1, 18:00]
+ * If the campaign meets its overall purchase-cost goal, increase its budget by 20% a day. [Source 1, 01:30] If it misses the goal while at the brand's minimum budget, maintain that level while working to reduce purchase costs. [Source 1, 18:30] [Source 1, 19:00]
+
+
+STEP-BY-STEP ACTIONS
+
+ 1. Develop substantially different concepts from research. [Source 1, 06:00] [Source 1, 25:00] Use freshly filmed content for each concept. [Source 1, 15:00] Plan one concept per test, usually with three creatives sharing one hook and one script. [Source 1, 15:30] For video, change the visual in the first couple of seconds while keeping the text hook and everything else identical. [Source 1, 03:30] For photos, use the same message with slightly different imagery. [Source 1, 04:30] The creator normally uses three versions, allows two or one and recommends no more than three. [Source 1, 11:00]
+ 2. Create a manual Sales campaign to accommodate multiple ad sets. [Source 1, 06:30] Use one campaign per country and product or product category. [Source 1, 06:30] Keep each campaign tied to one business objective. [Source 1, 07:30] Name it as desired. [Source 1, 06:30] Disable the catalog, enable Advantage campaign budget and start a new campaign at $100 a day. [Source 1, 07:30] Keep the campaign running while testing creatives, landing pages and offers. [Source 1, 07:30]
+ 3. Name the ad set with its creative test number. [Source 1, 08:30] The demonstrated naming also identifies country, gender and age [Source 1, 08:30] along with broad targeting, automatic placements and purchase optimization. [Source 1, 09:00] Select Website and the account's data set, then choose the conversion event appropriate to the objective. [Source 1, 09:00] Leave Dynamic Creative off and schedule a 12:00 a.m. start so the creatives begin the day at zero spend. [Source 1, 09:30] Switch to original audience options and use broad targeting without interests, lookalikes or custom audience targeting. [Source 1, 10:00] Exclude purchasers by creating a website custom audience using Purchase [Source 1, 10:00] with a 180-day window. [Source 1, 10:30] Leave placements automatic. [Source 1, 10:30] In the US example, the creator targets women aged 18 plus despite the product being intended for women aged 60 plus. [Source 1, 08:30]
+ 4. Create one flexible ad in each ad set with three creatives, two primary texts and two headlines. [Source 1, 00:30] Give the ad the same test number and select Flexible. [Source 1, 10:30] The creator leaves multi-advertiser ads enabled after observing no performance difference between the settings. [Source 1, 10:30] Upload the video versions. [Source 1, 11:00] Use one proven primary text and one new text specific to the concept, then pair a proven headline with a new headline. [Source 1, 11:30] Leave the description alone and let Facebook handle thumbnails. [Source 1, 11:30] Enter the destination, disable Advantage creative options, choose the relevant call to action and double-check the ad. [Source 1, 12:00] Publish it. [Source 1, 12:30]
+ 5. For the demonstrated photo test, duplicate the original setup into the original campaign and replace the test number with the new concept's number. [Source 1, 12:30] Update the ad number, remove the video assets and upload images one at a time. [Source 1, 13:00] Check the duplicated settings. [Source 1, 13:00] Replace the concept-specific primary text while retaining the winning primary text, then publish. [Source 1, 13:30]
+ 6. Let Facebook allocate spend. [Source 1, 18:00] Compare each test with the highest-spending ad, aiming to beat its spend or retain a lower-cost alternative. [Source 1, 16:30] Usually allow about 7 days for a new test to earn spend, then turn it off and replace it if it received little or no spend and had little or no effect on overall purchase cost. [Source 1, 02:00] If a test fails to outspend the leader but delivers a lower purchase cost, aim to keep it running. [Source 1, 16:30] In the example, the cheaper ad had failed to take over spend after roughly 3 to four weeks and had a higher 7-day frequency than the current spend leader, suggesting it was serving a retargeting role. [Source 1, 17:00] The creator had deliberately made it as retargeting creative while keeping broad targeting. [Source 1, 17:00] Turn off a damaging high-spend test before 7 days depending on how badly it hurts performance. [Source 1, 02:30] Evaluate the overall concept without trying to identify the individual winning variation. [Source 1, 03:00] Move on to substantially different concepts whether the previous one worked or failed. [Source 1, 05:30]
+ 7. Review the campaign's overall cost per purchase against its goal and increase the budget by 20% a day while meeting that goal. [Source 1, 01:30] Maintain the brand-specific minimum spend regardless of performance. [Source 1, 18:30] Continue working to lower purchase costs so spending can increase. [Source 1, 19:00]
+ 8. Create a Google Sheet for the tests. [Source 1, 19:00] Start batch numbers at 101 so Facebook sorting uses three digits. [Source 1, 19:30] Include batch number, status, hook, desire, persona, creative type and hypothesis [Source 1, 19:30] plus results [Source 1, 20:00] and launch date. [Source 1, 21:00] Wrap and vertically center the text and use a black header with white lettering. [Source 1, 20:00] Freeze the first row and create a status dropdown with In Progress in yellow [Source 1, 20:30] alongside a green status and a loss option. [Source 1, 21:00] Record what the audience wants [Source 1, 21:30] and the specific person being targeted. [Source 1, 22:00] Describe the creative and why it is being made. [Source 1, 22:30] Record the expected outcome and, after 7 days, whether the concept won spend, affected acquisition cost or lost. [Source 1, 23:00] For team production, create a To Do task identified by batch number and hook, add the script, assign the editor and set a due date. [Source 1, 23:30] Supply the hook and visual inspiration, move the task through Doing and Ready to Launch, then have the media buyer launch it on the seven-day schedule and move it to Post Launch. [Source 1, 24:00] Keep it there while gathering data and mark it complete after testing. [Source 1, 24:30] Use Frame.io for feedback to the editor. [Source 1, 25:00] The creator's team uses Adobe software and hires UGC creators through Insense.pro when needed. [Source 1, 25:00]
+
+
+CHECKS / DONE CRITERIA
+
+ * Confirm each test represents a distinct concept with closely related variations. [Source 1, 03:00] The creator found little success changing only the $200 figure in a successful hook to $100. [Source 1, 05:30] Repeatedly recreating a successful concept failed to produce additional winners in the creator's accounts. [Source 1, 05:00]
+ * Protect creative quality as test volume increases. [Source 1, 16:00] The usual recommendation is 1 to 4 tests every 7 days. [Source 1, 14:30] The creator estimates that a solo operator would struggle to maintain quality beyond three to four concepts a week. [Source 1, 16:00] A severely struggling client received approximately 8 to 10 weekly tests as an exceptional case the creator considered less than ideal. [Source 1, 15:00] The closing recap also mentions four to five or one to four concepts per week. [Source 1, 25:30]
+ * Check actual purchase costs even when Facebook directs substantial spend to an ad. [Source 1, 17:30] The creator estimates that nine out of 10 high-engagement, high-spend ads have good purchase costs. [Source 1, 01:30]
+ * In the demonstrated account, an ad spent $836 over 7 days at $44 per purchase against a $30 goal and was switched off. [Source 1, 17:30] The creator retained a leader costing $33 because the $30 alternative attracted insufficient spend to replace it. [Source 1, 18:00]
+ * Confirm the scaling decision uses campaign-level purchase cost. [Source 1, 01:30] In the example, the account was at $36 against a $30 goal. [Source 1, 18:00] The creator maintained its $500 daily minimum because lower budgets reduce purchase volume and extend testing time. [Source 1, 18:30] The minimum varies by brand and results. [Source 1, 18:30]
+ * Confirm the test register records the hypothesis, outcome, spend takeover and effect on acquisition cost after the testing period. [Source 1, 23:00] Mark the corresponding team task complete when testing finishes. [Source 1, 24:30]
+
+
+SOURCES
+
+ 1. How To Test Facebook Ads In 2025 https://www.youtube.com/watch?v=JhKtTGQAtew&t=0s
+    * 00:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=0s — The demonstrated account combines testing and scaling in one campaign per country.
+    * 00:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=30s — Each ad set contains one flexible ad with three creatives, two copy options and two headlines. Facebook determines creative spend allocation.
+    * 01:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=90s — The creator estimates nine out of 10 highly engaged, high-spend ads have good purchase costs. Keep winners active and increase the campaign budget by 20% daily while meeting its overall purchase-cost goal.
+    * 02:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=120s — Allow about 7 days for new ad sets to earn spend, then replace those receiving little or none. The creator estimates about a 10% chance of a high-spend test damaging performance.
+    * 02:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=150s — A damaging high-spend test can be stopped before 7 days depending on severity. Each flexible ad contains three videos or three photos.
+    * 03:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=180s — Closely related media variations allow the creator to assess the overall concept without identifying the individual winning variation.
+    * 03:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=210s — For video tests, only the visual opening in the first couple of seconds changes. The text hook and remaining footage stay identical.
+    * 04:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=270s — The photo example keeps the message constant across slightly different visuals and evaluates the concept as a whole.
+    * 05:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=300s — Repeatedly reproducing successful concepts did not generate additional winning creatives in the creator's accounts.
+    * 05:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=330s — The creator reports little success from changing a $200 hook to $100 while retaining everything else and moves to different concepts after wins and losses.
+    * 06:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=360s — Research informs the concepts, and the creator begins campaign creation with the Sales objective.
+    * 06:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=390s — The creator reports using the approach for leads and purchases, selects manual Sales for multiple ad sets and prefers one product or category and country per campaign.
+    * 07:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=420s — Separate countries and distinct offerings receive separate campaigns. Similarly priced T-shirts can share a campaign promoting the top two or three sellers.
+    * 07:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=450s — Separate clothing collections illustrate one campaign per business objective. Disable the catalog, enable Advantage campaign budget, start at $100 daily and continuously test creatives, landing pages and offers.
+    * 08:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=510s — The ad-set name identifies the creative test number and audience. The example targets US women aged 18 plus for a product intended for women aged 60 plus.
+    * 09:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=540s — The naming identifies broad targeting, automatic placements and purchase optimization. Select Website and the data set, optimizing ecommerce for purchases and lead generation for leads.
+    * 09:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=570s — Optimize for purchases even without prior spend or data, keep Dynamic Creative off and schedule a 12:00 a.m. start so creatives begin at zero spend.
+    * 10:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=600s — Use original audience options and broad targeting without interests, lookalikes or custom audience targeting. Create a website Purchase audience for exclusion.
+    * 10:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=630s — Use a 180-day purchaser exclusion, automatic placements, the matching ad number and Flexible format. The creator leaves multi-advertiser ads enabled after seeing no performance difference.
+    * 11:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=660s — Upload the video versions. The creator usually uses three, allows two or one, recommends no more than three and varies visual hooks while keeping the script unchanged.
+    * 11:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=690s — Combine proven account primary text and a new concept-specific version, use a proven and a new headline, leave the description alone and let Facebook manage thumbnails.
+    * 12:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=720s — Set the destination, disable Advantage creative options, choose Shop Now for the ecommerce example or Learn More or Apply Now for leads, and double-check the ad.
+    * 12:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=750s — Publish the video test and duplicate its original setup in the original campaign for the photo concept, assigning a new test number.
+    * 13:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=780s — Update the photo ad number, remove the previous media, upload images individually and check the duplicated settings.
+    * 13:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=810s — Use new primary text for the different photo concept while retaining proven primary text, then publish.
+    * 14:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=870s — The usual recommendation is 1 to 4 tests every 7 days.
+    * 15:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=900s — A severely struggling client received approximately 8 to 10 weekly tests as an exceptional case. The preferred volume is one to four fresh concepts weekly.
+    * 15:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=930s — One test normally contains one concept with three creatives, one hook and one script, varying visual openings or images.
+    * 16:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=960s — The creator considers three to four weekly concepts difficult for a solo operator to exceed while maintaining quality and gives tests 7 days to compete for spend.
+    * 16:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=990s — Compare new ads against the spend leader and seek to retain cheaper ads that do not outspend it. The example contrasts $44 and $30 purchase costs.
+    * 17:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1020s — The cheaper ad had failed to take over spend after roughly 3 to four weeks and had higher 7-day frequency than the current spend leader, suggesting a retargeting role. The creator deliberately designed it for retargeting while retaining broad targeting. Launch one to four concepts every 7 days and remove unsuccessful tests.
+    * 17:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1050s — A high-spend ad can worsen acquisition cost. The example spent $836 over 7 days at $44 per purchase against a $30 goal and was switched off.
+    * 18:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1080s — The $33 leader remained active because the $30 alternative lacked spend. Facebook controlled allocation. Overall purchase cost was $36 against a $30 target.
+    * 18:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1110s — Maintain a brand-specific minimum budget because lower volume yields fewer purchases and longer tests. The demonstrated account's minimum was $500 daily regardless of performance.
+    * 19:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1140s — Continue spending at the minimum while reducing purchase cost and create a Google Sheet to organize tests.
+    * 19:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1170s — Start batch numbers at 101 for three-digit Facebook sorting. Track status, hook, desire, persona, creative type and hypothesis.
+    * 20:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1200s — Add results, wrap and vertically center text, and format the header with black and white.
+    * 20:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1230s — Freeze the first row and create a status dropdown with In Progress shown in yellow.
+    * 21:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1260s — The dropdown includes a green status and a loss option. Add the launch date and identify the batch.
+    * 21:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1290s — Record the hook and identify desire as what the audience wants.
+    * 22:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1320s — Describe the specific audience persona and its desired outcome.
+    * 22:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1350s — Record the creative format and the hypothesis explaining why it is being created.
+    * 23:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1380s — Document the expected result and assess spend takeover, acquisition-cost impact and win or loss after 7 days. The team uses Asana or another board product.
+    * 23:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1410s — Create a To Do task with the batch number, hook, script, editor assignment and due date.
+    * 24:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1440s — Provide creative inspiration, move work through Doing and Ready to Launch, then launch on the seven-day schedule and move the task to Post Launch.
+    * 24:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1470s — Post Launch means awaiting data. Complete the task after testing. Frame.io supports creative review.
+    * 25:00 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1500s — The team provides editor feedback through Frame.io, uses Adobe software, hires UGC creators through Insense.pro when needed and develops ad ideas from weekly research.
+    * 25:30 https://www.youtube.com/watch?v=JhKtTGQAtew&t=1530s — The closing recap mentions four to five or one to four weekly concepts for clients.
+
+Curated from Nick Theriot's public work. Not affiliated with or endorsed by Nick Theriot.
